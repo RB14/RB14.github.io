@@ -13,6 +13,7 @@
   --text: #1c1c1f;
   --muted: #6f6f78;
   --active-line: #f4f4f6;
+  --editor-active-line: rgba(0, 0, 0, 0.035);
   --selection: #fbd5d7;
   --ok: #18794e;
   --warn: #ad5700;
@@ -46,6 +47,7 @@
     --text: #ececef;
     --muted: #9b9ba5;
     --active-line: #1f1f23;
+    --editor-active-line: rgba(255, 255, 255, 0.035);
     --selection: #4a1f24;
     --ok: #3dd68c;
     --warn: #ffa057;
@@ -510,8 +512,8 @@ body.dragging .divider {
   overflow: auto;
   font: 13.5px/1.55 var(--mono);
   font-variant-ligatures: none;
-  white-space: pre-wrap;
-  word-break: break-word;
+  /* Lines keep their layout (aligned tables, grids) and scroll sideways rather than wrap. */
+  white-space: pre;
 }
 
 .output .trace {
@@ -541,7 +543,7 @@ body.dragging .divider {
   background: var(--active-line);
   font: 12.5px/1.5 var(--mono);
   text-align: left;
-  white-space: pre-wrap;
+  white-space: pre;
   overflow-x: auto;
 }
 
@@ -576,10 +578,13 @@ kbd {
   font: 12px var(--mono);
 }
 
+/* The status, then the figures: on one line when they fit, else the figures go below. */
 .statusbar {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 2px 16px;
   padding: 7px 16px;
   border-top: 1px solid var(--border);
   font-size: 12.5px;
@@ -613,9 +618,33 @@ kbd {
   }
 }
 
+.status-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .stats {
-  text-align: right;
+  display: flex;
+  flex: 0 1 auto;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 12px;
+  min-width: 0;
   font-variant-numeric: tabular-nums;
+}
+
+.stat {
+  white-space: nowrap;
+  cursor: help;
+}
+
+.stat b {
+  color: var(--text);
+  font-weight: 600;
 }
 
 /* --- editor tooltips ---------------------------------------------------------------------- */
@@ -1360,12 +1389,13 @@ kbd {
 
   .statusbar {
     flex-direction: column;
-    gap: 2px;
+    align-items: stretch;
+    gap: 4px;
     padding: 6px 12px;
   }
 
   .stats {
-    text-align: left;
+    justify-content: flex-start;
   }
 
   .mobilebar {

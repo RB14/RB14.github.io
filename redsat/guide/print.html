@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-872bef4e.js";
+            window.path_to_searchindex_js = "searchindex-689010a9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-0c18ddde.js"></script>
@@ -858,17 +858,17 @@ require a * a + b * b == total
 solve all total
 </code></pre>
 <pre><code class="language-text">total = 18
-total = 16
-total = 4
 total = 20
+total = 16
 total = 17
-total = 1
-total = 5
-total = 2
-total = 10
-total = 8
 total = 9
+total = 10
 total = 13
+total = 8
+total = 4
+total = 5
+total = 1
+total = 2
 </code></pre>
 <p>Many totals can be made in several ways (<code>5 = 1² + 2² = 2² + 1²</code>), but since only <code>total</code> is
 listed, each total is reported once. <code>a</code> and <code>b</code> are <em>witnesses</em>: they only need to exist.</p>
@@ -1061,8 +1061,8 @@ require reverse(word) == word and len(word) == 4
 solve all word limit 3
 </code></pre>
 <pre><code class="language-text">word = "aaaa"
-word = "abba"
 word = "acca"
+word = "abba"
 </code></pre>
 <p>A plain <code>string</code> works too, but RedSAT then has to guess a maximum length, 32, and warns you:</p>
 <pre><code class="language-rsat">var s: string
@@ -1087,8 +1087,8 @@ require row[0] == 2 and row[3] &lt; row[1]
 solve all row limit 3
 </code></pre>
 <pre><code class="language-text">row = [2, 3, 4, 1]
-row = [2, 4, 3, 1]
 row = [2, 4, 1, 3]
+row = [2, 4, 3, 1]
 </code></pre>
 <p>Arrays nest: <code>[[int[1..=9]; 9]; 9]</code> is a Sudoku grid, read as <code>grid[r][c]</code>. Known arrays are
 written as lists, <code>[4, 8, 15]</code>, and their type, length included, comes from the list. For
@@ -1116,8 +1116,8 @@ require bob == Drink.Coffee or bob == Drink.Juice
 solve all alice, bob
 </code></pre>
 <pre><code class="language-text">alice = Juice, bob = Coffee
-alice = Tea, bob = Juice
 alice = Tea, bob = Coffee
+alice = Tea, bob = Juice
 </code></pre>
 <p>Enum values are written <code>Drink.Tea</code> and compared with <code>==</code> and <code>!=</code>. Enums are declared at the
 top level of a file.</p>
@@ -1488,8 +1488,8 @@ solve all word
 </code></pre>
 <pre><code class="language-text">word = "baa"
 word = "bae"
-word = "bee"
 word = "bea"
+word = "bee"
 </code></pre>
 <p>The loop variable cannot be assigned to.</p>
 <h2 id="while"><a class="header" href="#while"><code>while</code></a></h2>
@@ -1517,8 +1517,8 @@ solve all x
 </code></pre>
 <pre><code class="language-text">x = 5
 x = 15
-x = 35
 x = 25
+x = 35
 </code></pre>
 <p><code>while cond bound K</code> unrolls the loop <code>K</code> times, each iteration guarded by the condition, and
 then <strong>requires that the loop has finished</strong>. That is why <code>x = 45</code> is not an answer: it would
@@ -2486,11 +2486,11 @@ fn binary(x: int) -&gt; string {
 }
 </code></pre>
 <pre><code class="language-text">60: 00111100
-195: 11000011
-102: 01100110
-165: 10100101
-90: 01011010
 153: 10011001
+165: 10100101
+195: 11000011
+90: 01011010
+102: 01100110
 </code></pre>
 <p>The function <code>binary</code> runs in the <code>solve</code> body, on a known <code>x</code>, so it is ordinary code.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -2831,14 +2831,14 @@ solve all w
 </code></pre>
 <pre><code class="language-text">w = "baba"
 w = "caba"
-w = "acac"
-w = "abac"
-w = "abab"
-w = "acab"
+w = "acba"
 w = "caca"
 w = "baca"
 w = "abca"
-w = "acba"
+w = "acac"
+w = "acab"
+w = "abab"
+w = "abac"
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="symmetry-breaking"><a class="header" href="#symmetry-breaking">Symmetry breaking</a></h1>

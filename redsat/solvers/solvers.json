@@ -5,7 +5,7 @@
     "module": "cadical.mjs",
     "license": "MIT",
     "source": "https://github.com/arminbiere/cadical/tree/rel-2.2.1",
-    "wasmBytes": 843274
+    "wasmBytes": 843285
   },
   {
     "id": "minisat",
