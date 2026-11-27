@@ -7,13 +7,14 @@
 // 2. Offline use: every response is also kept in a cache (replaced on every deploy; VERSION is
 //    stamped by scripts/build.mjs) and served from it when the network is unavailable.
 //
-// Everything is fetched from the network first: serving cached scripts with a fresh page would
-// mix two versions of the playground after a deploy. (The browser's HTTP cache still makes
-// repeat visits fast.)
+// Everything is fetched from the network first and revalidated with the server (`no-cache`): a
+// fresh page with cached scripts or styles (GitHub Pages lets browsers keep files for 10 minutes)
+// would mix two versions of the playground after a deploy. Unchanged files cost a
+// `304 Not Modified`.
 //
 // The guide under guide/ is a separate site and is left alone.
 
-const VERSION = '20261127130449';
+const VERSION = '20261127130538';
 const CACHE = `redsat-playground-${VERSION}`;
 /** No caching while developing, so that rebuilt files show up at once. */
 const DEVELOPING = ['localhost', '127.0.0.1'].includes(self.location.hostname);
@@ -40,11 +41,17 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(respond(request));
 });
 
+/** Fetches `request` from the server, revalidating anything the browser has cached. */
+function fresh(request) {
+  // A navigation request cannot be copied with new options; its URL is enough.
+  return fetch(request.mode === 'navigate' ? request.url : request, { cache: 'no-cache' });
+}
+
 async function respond(request) {
   if (DEVELOPING) return isolated(await fetch(request));
   const cache = await caches.open(CACHE);
   try {
-    const response = await fetch(request);
+    const response = await fresh(request);
     if (response.ok) await cache.put(request, response.clone());
     return isolated(response);
   } catch (error) {
