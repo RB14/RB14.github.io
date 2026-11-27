@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-f86c41a7.js";
+            window.path_to_searchindex_js = "../searchindex-d45fe3c4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-0c18ddde.js"></script>
@@ -232,7 +232,9 @@ is about to do, how large the search space is, and how long each step took.</p>
 [redsat] finished in 19.55ms: 43 statements executed, no calls inlined, 1 solve taking 17.78ms
 </code></pre>
 <p>Reach for it when a program is slow: it tells you whether the time goes into building the
-problem or into solving it, and how big the problem is. The
+problem or into solving it, and how big the problem is. Each <code>solve</code> also gets a <code>cost</code> table
+that breaks the size down by source line, like a database’s <code>EXPLAIN ANALYZE</code>, so you can see
+which statements make the problem big. The
 <a href="../reference/cli.html#reading---verbose">command-line reference</a> explains every line.</p>
 <h2 id="step-through-solutions---interactive"><a class="header" href="#step-through-solutions---interactive">Step through solutions: <code>--interactive</code></a></h2>
 <pre><code class="language-console">$ redsat examples/pythagorean.rsat --interactive
