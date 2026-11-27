@@ -14,7 +14,7 @@
 //
 // The guide under guide/ is a separate site and is left alone.
 
-const VERSION = '20261127143347';
+const VERSION = '20261127144700';
 const CACHE = `redsat-playground-${VERSION}`;
 /** No caching while developing, so that rebuilt files show up at once. */
 const DEVELOPING = ['localhost', '127.0.0.1'].includes(self.location.hostname);

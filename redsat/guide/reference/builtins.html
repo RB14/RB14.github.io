@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-689010a9.js";
+            window.path_to_searchindex_js = "../searchindex-f86c41a7.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-0c18ddde.js"></script>
@@ -191,6 +191,7 @@ top of them, the <a href="standard-library.html">standard library</a> adds many 
 </thead>
 <tbody>
 <tr><td><code>abs(x)</code></td><td><code>int</code></td><td>the absolute value of <code>x</code></td></tr>
+<tr><td><code>isqrt(n)</code></td><td><code>int</code></td><td>√n rounded down: the largest <code>r</code> with <code>r * r &lt;= n</code></td></tr>
 <tr><td><code>min(a, b, …)</code>, <code>min(xs)</code></td><td><code>int</code></td><td>the smallest of the arguments, or of the elements of <code>xs</code></td></tr>
 <tr><td><code>max(a, b, …)</code>, <code>max(xs)</code></td><td><code>int</code></td><td>the largest of the arguments, or of the elements of <code>xs</code></td></tr>
 <tr><td><code>len(xs)</code></td><td><code>int</code></td><td>the length of an array or a string</td></tr>
@@ -206,6 +207,7 @@ top of them, the <a href="standard-library.html">standard library</a> adds many 
 </table>
 </div>
 <pre><code class="language-rsat">print abs(-7), abs(7)
+print isqrt(10), isqrt(16), isqrt(10 ^ 100) == 10 ^ 50
 print min(3, 1, 2), max(3, 1, 2), min([5, 9]), max(x % 7 for x in 10..20)
 print len([1, 2, 3]), len("hello"), len([[1], [2, 3]])
 print sum([1, 2, 3]), sum(x for x in 1..=100 if x % 3 == 0), sum([])
@@ -216,6 +218,7 @@ print reverse([1, 2, 3]), reverse("stressed")
 print ord('A'), chr(97), chr(ord('a') + 25)
 </code></pre>
 <pre><code class="language-text">7 7
+3 4 true
 1 3 5 6
 3 5 2
 6 1683 0
@@ -224,6 +227,18 @@ true true false false
 true false
 [3, 2, 1] desserts
 65 a z
+</code></pre>
+<h2 id="integer-square-root"><a class="header" href="#integer-square-root">Integer square root</a></h2>
+<p><code>isqrt(n)</code> is √n rounded down; <code>n</code> must not be negative. With a known <code>n</code>, it is computed exactly
+while the program compiles, however large <code>n</code> is, so it costs the solver nothing: use it to
+bound a search, such as the smaller factor of a number (<code>require x &lt;= isqrt(n)</code>). With an
+unknown <code>n</code>, the result is an unknown that the solver keeps equal to √n rounded down, and <code>n</code>
+is required not to be negative:</p>
+<pre><code class="language-rsat">var n: int[0..=100]
+require isqrt(n) == 5 and n % 2 == 0
+solve n maximize n
+</code></pre>
+<pre><code class="language-text">n = 34
 </code></pre>
 <h2 id="aggregates-and-comprehensions"><a class="header" href="#aggregates-and-comprehensions">Aggregates and comprehensions</a></h2>
 <p><code>min</code>, <code>max</code>, <code>len</code>, <code>sum</code>, <code>count</code>, <code>all</code>, <code>any</code>, <code>all_different</code> and <code>reverse</code> take one array,
@@ -318,7 +333,7 @@ variable names, although that is rarely a good idea.)</p>
         <script src="../book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
-        <script src="../assets/rsat-highlight-a7a324d6.js"></script>
+        <script src="../assets/rsat-highlight-e065f25c.js"></script>
 
 
 
