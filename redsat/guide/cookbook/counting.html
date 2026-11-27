@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-f017a562.js";
+            window.path_to_searchindex_js = "../searchindex-872bef4e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-0c18ddde.js"></script>
@@ -242,10 +242,10 @@ solve on {
 }
 </code></pre>
 <pre><code class="language-text">      Mo Tu We Th Fr Sa Su
-Ann   .  .  X  X  .  .  X  (3 days)
+Ann   .  X  X  .  X  X  .  (4 days)
 Ben   X  X  .  .  .  X  X  (4 days)
-Cleo  .  .  X  .  X  X  .  (3 days)
-Dev   X  X  .  X  X  .  .  (4 days)
+Cleo  X  .  X  X  .  .  .  (3 days)
+Dev   .  .  .  X  X  .  X  (3 days)
 </code></pre>
 <p>The body pads names with a <code>while</code> loop. That loop’s condition is known (inside a body,
 everything is), so it needs no <code>bound</code>.</p>
@@ -261,15 +261,15 @@ require count_char(w, 'a') == 2
 require all(w[i] != w[i + 1] for i in 0..3)
 solve all w
 </code></pre>
-<pre><code class="language-text">w = "abab"
-w = "abac"
-w = "caca"
+<pre><code class="language-text">w = "baba"
 w = "caba"
-w = "baba"
 w = "acac"
+w = "abac"
+w = "abab"
 w = "acab"
-w = "abca"
+w = "caca"
 w = "baca"
+w = "abca"
 w = "acba"
 </code></pre>
 

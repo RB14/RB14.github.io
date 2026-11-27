@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-f017a562.js";
+            window.path_to_searchindex_js = "../searchindex-872bef4e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-0c18ddde.js"></script>
@@ -263,8 +263,8 @@ var i: int[0..=5]
 require i &lt; len(xs) and xs[i] &gt; 0
 solve all i
 </code></pre>
-<pre><code class="language-text">i = 2
-i = 0
+<pre><code class="language-text">i = 0
+i = 2
 </code></pre>
 <p>Without the guard, <code>xs[i]</code> alone would require <code>i</code> to be a valid index. An <code>if</code> expression
 (below) guards its branches the same way.</p>
@@ -279,8 +279,8 @@ comparisons, then <code>not</code>, <code>and</code>, <code>or</code>. Two diffe
 require not x == 3 and x &amp; 1 == 1 and x &gt; 1
 solve all x
 </code></pre>
-<pre><code class="language-text">x = 5
-x = 7
+<pre><code class="language-text">x = 7
+x = 5
 </code></pre>
 <p>When in doubt, add parentheses.</p>
 <h2 id="bitwise-operators"><a class="header" href="#bitwise-operators">Bitwise operators</a></h2>

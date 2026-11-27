@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-f017a562.js";
+            window.path_to_searchindex_js = "../searchindex-872bef4e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-0c18ddde.js"></script>
@@ -208,6 +208,7 @@ and 1 otherwise. A <code>solve</code> without a solution is not an error.</p>
 <tr><td><code>-v</code>, <code>--verbose</code></td><td>Report progress to standard error as it happens (see below).</td></tr>
 <tr><td><code>--interactive</code></td><td>Pause after each solution of every <code>solve</code>: Enter shows the next one, <code>a</code> (or <code>all</code>) all the remaining ones, and <code>q</code> (or <code>quit</code>) stops enumerating that <code>solve</code>. End of input counts as <code>q</code>.</td></tr>
 <tr><td><code>--solver &lt;cadical|builtin&gt;</code></td><td>The SAT solver: <code>cadical</code> (the default) or <code>builtin</code>, RedSAT’s own CDCL solver written in Rust. Both give correct answers; <code>builtin</code> is slower.</td></tr>
+<tr><td><code>-j, --threads &lt;N&gt;</code></td><td>How many threads may work on a hard SAT problem (default: the number of cores, at most 4). Differently configured solvers race and the first answer wins; easy problems are solved on one thread. With several threads, which of several valid solutions is found can vary from run to run: use <code>-j 1</code> for reproducible output.</td></tr>
 </tbody>
 </table>
 </div>

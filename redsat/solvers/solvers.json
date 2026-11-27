@@ -5,7 +5,7 @@
     "module": "cadical.mjs",
     "license": "MIT",
     "source": "https://github.com/arminbiere/cadical/tree/rel-2.2.1",
-    "wasmBytes": 836535
+    "wasmBytes": 843274
   },
   {
     "id": "minisat",
@@ -13,6 +13,6 @@
     "module": "minisat.mjs",
     "license": "MIT",
     "source": "https://github.com/niklasso/minisat/tree/37dc6c67e2af26379d88ce349eb9c4c6160e8543",
-    "wasmBytes": 59776
+    "wasmBytes": 59974
   }
 ]
