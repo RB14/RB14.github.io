@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1d9a56a6.js";
+            window.path_to_searchindex_js = "../searchindex-3d33d41a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-0c18ddde.js"></script>
@@ -284,7 +284,8 @@ least one of the listed variables”, and the solver is called again. Blocking o
 variables is what makes <a href="../learn/solving.html#projection-only-the-listed-variables-count">projection</a>
 work.</li>
 <li><strong><code>solve unique</code></strong>: one call for the answer, one more to show there is no other.</li>
-<li><strong><code>minimize</code> / <code>maximize</code></strong>: a binary search, each probe a temporary assumption
+<li><strong><code>minimize</code> / <code>maximize</code></strong>: for counts, a core-guided search that raises a lower bound
+until a solution meets it; otherwise a binary search, each probe a temporary assumption
 (“objective ≤ m?”). See <a href="../learn/optimization.html#how-it-works">Optimization</a>.</li>
 <li><strong>Explanations</strong>: each source line’s requirements get a <em>selector</em> literal, and the solver
 reports which selectors its proof of “no solution” used. See

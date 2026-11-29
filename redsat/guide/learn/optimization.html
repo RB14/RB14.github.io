@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1d9a56a6.js";
+            window.path_to_searchindex_js = "../searchindex-3d33d41a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-0c18ddde.js"></script>
@@ -232,6 +232,14 @@ unknown.</p>
 <p>So the number of SAT calls grows with the number of <em>bits</em> of the objective, not its size: an
 objective that can range over a trillion values needs only about 40 calls. Each probe is a
 temporary assumption, so failed probes leave nothing behind.</p>
+<p><strong>Counts are optimized differently.</strong> When the objective counts booleans (<code>count(…)</code>, or a
+<code>sum</code> filtered by unknowns whose weights take at most four distinct values), RedSAT works from
+below instead. It asks for an answer where <em>none</em> of the counted conditions holds. When that
+is impossible, the solver points at a group of conditions of which at least one must hold: the
+optimum is at least 1. RedSAT then allows one of them and asks again, and so on, until an
+answer exists. That answer meets the lower bound, so it is optimal. For “fewest violations”
+problems (covers, soft constraints, conflicts) this is often orders of magnitude faster: a
+minimum vertex cover of an 80-vertex graph takes 0.02 s instead of 3 s.</p>
 <p>Run with <code>--verbose</code> to see how many SAT calls an optimization took.</p>
 <p>Two things follow from this:</p>
 <ul>
